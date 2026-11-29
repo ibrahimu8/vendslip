@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VENDSLIP OSINT — Intelligence & Evidence Archiving</title>
+    <title>VendSlip Intelligence — OSINT & Evidence Archiving</title>
     
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,9 +11,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind Config -->
     <script>
         tailwind.config = {
             theme: {
@@ -29,16 +28,7 @@
                             border: '#27272a',
                             text: '#f4f4f5',
                             muted: '#a1a1aa',
-                            accent: '#10b981',
-                        }
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                            accent: '#10b981', // Emerald/Tactical Green
                         }
                     }
                 }
@@ -63,26 +53,37 @@
             background-image: 
                 linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
         }
 
+        /* Smooth Scroll */
         html { scroll-behavior: smooth; }
 
-        .scanner-line {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #10b981, transparent);
-            animation: scan 3s linear infinite;
-            opacity: 0.5;
+        /* 3D Perspective for Hero Graphic */
+        .perspective-container {
+            perspective: 1200px;
         }
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
+        .gyro-element {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -92,169 +93,170 @@
     <nav class="fixed w-full top-0 z-50 bg-brand-dark/80 backdrop-blur-md border-b border-brand-border">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-6 h-6 border-2 border-brand-accent flex items-center justify-center">
-                    <div class="w-2 h-2 bg-brand-accent animate-pulse"></div>
-                </div>
-                <span class="font-mono font-bold tracking-widest text-sm">VENDSLIP<span class="text-brand-accent">_OSINT</span></span>
+                <div class="w-5 h-5 bg-brand-accent rounded-sm"></div>
+                <span class="font-bold tracking-widest text-sm uppercase">VendSlip Intelligence</span>
             </div>
-            <div class="hidden md:flex gap-6 font-mono text-xs text-brand-muted">
-                <a href="#capabilities" class="hover:text-brand-accent transition-colors">[ CAPABILITIES ]</a>
-                <a href="#stack" class="hover:text-brand-accent transition-colors">[ STACK ]</a>
-                <a href="#contact" class="hover:text-brand-accent transition-colors">[ BRIEFING ]</a>
+            <div class="hidden md:flex gap-8 font-medium text-sm text-brand-muted">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#contact" class="text-brand-accent hover:text-emerald-400 transition-colors">Request Briefing</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden bg-grid">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <!-- Ambient Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
         
-        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-border bg-brand-surface text-xs font-mono text-brand-muted mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-border bg-brand-surface/50 text-xs font-medium text-brand-muted mb-8 animate-fade-in" style="animation-delay: 0.1s;">
                 <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
-                SYSTEM STATUS: ONLINE
+                Accepting New Cases
             </div>
             
-            <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6 animate-fade-in-up leading-tight" style="animation-delay: 0.2s;">
-                Intelligence from<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-emerald-700">Public Sources.</span>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 animate-fade-in leading-tight" style="animation-delay: 0.2s;">
+                Clear Intelligence.<br>
+                <span class="text-brand-accent glow-text">Decisive Results.</span>
             </h1>
             
-            <p class="text-brand-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up font-light" style="animation-delay: 0.3s;">
-                Advanced OSINT investigation, evidence archiving, and link analysis for corporate due diligence, threat mitigation, and high-stakes litigation.
+            <p class="text-brand-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in font-light leading-relaxed" style="animation-delay: 0.3s;">
+                We provide professional Open-Source Intelligence (OSINT) investigations for corporate due diligence, legal disputes, and threat mitigation. Accurate, ethical, and legally sound.
             </p>
             
-            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.4s;">
-                <a href="#contact" class="px-8 py-3 bg-brand-text text-brand-dark font-bold text-sm tracking-wide hover:bg-white transition-all duration-300">
-                    INITIATE BRIEFING
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in mb-20" style="animation-delay: 0.4s;">
+                <a href="#contact" class="px-8 py-3 bg-brand-accent text-brand-dark font-semibold text-sm rounded hover:bg-emerald-400 transition-all duration-300">
+                    Request a Consultation
                 </a>
-                <a href="#capabilities" class="px-8 py-3 border border-brand-border bg-brand-surface text-brand-text font-bold text-sm tracking-wide hover:border-brand-accent hover:text-brand-accent transition-all duration-300">
-                    VIEW CAPABILITIES
+                <a href="#services" class="px-8 py-3 border border-brand-border bg-brand-surface text-white font-semibold text-sm rounded hover:border-brand-accent transition-all duration-300">
+                    View Our Services
                 </a>
             </div>
-        </div>
-    </section>
 
-    <!-- Capabilities Section -->
-    <section id="capabilities" class="py-24 bg-brand-surface border-t border-brand-border relative">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="mb-16">
-                <h2 class="font-mono text-brand-accent text-sm mb-2 tracking-widest">// 01. CORE CAPABILITIES</h2>
-                <h3 class="text-3xl md:text-4xl font-bold">Tactical Intelligence Operations.</h3>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="p-8 border border-brand-border bg-brand-dark hover:border-brand-accent/50 transition-colors group relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-border group-hover:bg-brand-accent transition-colors"></div>
-                    <h4 class="text-xl font-bold mb-3 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        Deep Web & Dark Web Monitoring
-                    </h4>
-                    <p class="text-brand-muted text-sm leading-relaxed">Continuous monitoring of underground forums, leak sites, and threat actor communications to identify data exposure and brand threats.</p>
-                </div>
-
-                <div class="p-8 border border-brand-border bg-brand-dark hover:border-brand-accent/50 transition-colors group relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-border group-hover:bg-brand-accent transition-colors"></div>
-                    <h4 class="text-xl font-bold mb-3 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                        Link Analysis & Entity Resolution
-                    </h4>
-                    <p class="text-brand-muted text-sm leading-relaxed">Connecting disparate data points across public records, social media, and corporate registries to reveal hidden relationships and networks.</p>
-                </div>
-
-                <div class="p-8 border border-brand-border bg-brand-dark hover:border-brand-accent/50 transition-colors group relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-border group-hover:bg-brand-accent transition-colors"></div>
-                    <h4 class="text-xl font-bold mb-3 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        GEOINT & Geolocation
-                    </h4>
-                    <p class="text-brand-muted text-sm leading-relaxed">Verifying physical locations and movement patterns using satellite imagery, geotagged media, and environmental metadata analysis.</p>
-                </div>
-
-                <div class="p-8 border border-brand-border bg-brand-dark hover:border-brand-accent/50 transition-colors group relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-border group-hover:bg-brand-accent transition-colors"></div>
-                    <h4 class="text-xl font-bold mb-3 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        Evidence Archiving
-                    </h4>
-                    <p class="text-brand-muted text-sm leading-relaxed">Forensically sound capture and hashing of digital evidence ensuring chain of custody for legal and regulatory proceedings.</p>
+            <!-- 3D Gyro Hero Graphic -->
+            <div class="perspective-container animate-fade-in w-full max-w-md" style="animation-delay: 0.5s;" id="heroTiltArea">
+                <div class="gyro-element bg-brand-surface border border-brand-border rounded-xl p-6 shadow-2xl flex flex-col items-center gap-4 relative overflow-hidden" id="heroGyroCard">
+                    <!-- Decorative top line -->
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-accent to-transparent"></div>
+                    
+                    <div class="w-16 h-16 rounded-full bg-brand-dark border border-brand-border flex items-center justify-center text-brand-accent mb-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Case File: #VS-8492</h3>
+                    <p class="text-xs text-brand-muted text-center">Status: Evidence Secured & Verified</p>
+                    <div class="w-full bg-brand-dark h-2 rounded-full overflow-hidden mt-2 border border-brand-border">
+                        <div class="bg-brand-accent h-full w-3/4"></div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Technical Stack Section -->
-    <section id="stack" class="py-24 bg-brand-dark border-t border-brand-border">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <h2 class="font-mono text-brand-accent text-sm mb-2 tracking-widest">// 02. TECHNICAL METHODOLOGIES</h2>
-            <h3 class="text-3xl md:text-4xl font-bold mb-12">Arsenal & Frameworks.</h3>
             
-            <div class="flex flex-wrap justify-center gap-3">
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">MALTEGO</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">SHODAN</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">SPIDERFOOT</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">SOCMINT</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">GEOINT</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">DARK WEB MONITORING</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">LINK ANALYSIS</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">PYTHON AUTOMATION</span>
-                <span class="px-4 py-2 border border-brand-border bg-brand-surface text-xs font-mono font-bold tracking-wider text-brand-muted hover:text-brand-accent hover:border-brand-accent transition-colors cursor-default">EXIF / METADATA FORENSICS</span>
+        </div>
+    </section>
+
+    <!-- About Section (5 Years Experience) -->
+    <section id="about" class="py-24 bg-brand-surface border-t border-brand-border">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-sm font-bold tracking-widest text-brand-accent mb-4 uppercase">Who We Are</h2>
+            <div class="grid md:grid-cols-3 gap-12 items-start">
+                <div class="md:col-span-2">
+                    <h3 class="text-3xl font-bold mb-6 text-white">Five Years of Investigative Excellence.</h3>
+                    <p class="text-brand-muted leading-relaxed mb-6">
+                        For over 5 years, we have been at the forefront of digital investigations, helping corporations, law firms, and private clients uncover the truth. We don't just gather data; we analyze it to give you a clear, actionable advantage.
+                    </p>
+                    <p class="text-brand-muted leading-relaxed">
+                        Our methodology is built on strict ethical guidelines and legal compliance. We operate exclusively using publicly available information, ensuring that every piece of intelligence we deliver is court-admissible and safely sourced.
+                    </p>
+                </div>
+                <div class="bg-brand-dark p-6 rounded-lg border border-brand-border">
+                    <div class="text-4xl font-bold text-brand-accent mb-2">5+</div>
+                    <div class="text-sm font-semibold text-white mb-4">Years Active</div>
+                    <div class="text-4xl font-bold text-brand-accent mb-2">500+</div>
+                    <div class="text-sm font-semibold text-white">Cases Resolved</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-brand-dark border-t border-brand-border">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <h2 class="text-sm font-bold tracking-widest text-brand-accent mb-4 uppercase">Our Services</h2>
+                <h3 class="text-3xl font-bold text-white">What We Can Do For You.</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-8 border border-brand-border bg-brand-surface rounded-lg hover:border-brand-accent transition-colors">
+                    <h4 class="text-xl font-bold mb-3 text-white">Corporate Due Diligence</h4>
+                    <p class="text-brand-muted text-sm leading-relaxed">Before you sign a contract or partner with a new business, we verify their background, financial health, and hidden connections.</p>
+                </div>
+
+                <div class="p-8 border border-brand-border bg-brand-surface rounded-lg hover:border-brand-accent transition-colors">
+                    <h4 class="text-xl font-bold mb-3 text-white">Litigation Support</h4>
+                    <p class="text-brand-muted text-sm leading-relaxed">We gather forensic digital evidence for lawyers and private investigators, ensuring a solid chain of custody for court cases.</p>
+                </div>
+
+                <div class="p-8 border border-brand-border bg-brand-surface rounded-lg hover:border-brand-accent transition-colors">
+                    <h4 class="text-xl font-bold mb-3 text-white">Brand Protection</h4>
+                    <p class="text-brand-muted text-sm leading-relaxed">We monitor the internet for counterfeiters, impersonators, and data leaks, helping you protect your reputation.</p>
+                </div>
+
+                <div class="p-8 border border-brand-border bg-brand-surface rounded-lg hover:border-brand-accent transition-colors">
+                    <h4 class="text-xl font-bold mb-3 text-white">Skip Tracing</h4>
+                    <p class="text-brand-muted text-sm leading-relaxed">Locating individuals who have gone missing or are evading legal responsibilities using advanced digital footprint analysis.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Contact / Briefing Section -->
-    <section id="contact" class="py-24 bg-brand-surface border-t border-brand-border relative overflow-hidden">
-        <div class="absolute inset-0 bg-grid opacity-50 pointer-events-none"></div>
-        
-        <div class="max-w-3xl mx-auto px-6 relative z-10">
+    <section id="contact" class="py-24 bg-brand-surface border-t border-brand-border relative">
+        <div class="max-w-3xl mx-auto px-6">
             <div class="text-center mb-12">
-                <h2 class="font-mono text-brand-accent text-sm mb-2 tracking-widest">// 03. SECURE CHANNEL</h2>
-                <h3 class="text-3xl md:text-4xl font-bold mb-4">Request a Briefing.</h3>
+                <h2 class="text-sm font-bold tracking-widest text-brand-accent mb-4 uppercase">Secure Contact</h2>
+                <h3 class="text-3xl font-bold text-white mb-4">Request a Briefing.</h3>
                 <p class="text-brand-muted text-sm max-w-lg mx-auto">
-                    Submit your case overview below. Upon receipt, we will initiate contact via your provided secure channel. 
+                    Tell us briefly about your case. We will review it and initiate contact via an encrypted channel.
                 </p>
             </div>
 
-            <form id="briefingForm" class="space-y-6 bg-brand-dark p-8 border border-brand-border relative">
-                <div class="scanner-line"></div>
-
+            <form id="briefingForm" class="space-y-6 bg-brand-dark p-8 border border-brand-border rounded-lg shadow-2xl">
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block font-mono text-xs text-brand-muted mb-2">ALIAS / NAME</label>
-                        <input type="text" required class="w-full bg-brand-surface border border-brand-border text-brand-text px-4 py-3 text-sm focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all" placeholder="John Doe / V">
+                        <label class="block text-xs font-semibold text-brand-muted mb-2">Name / Alias</label>
+                        <input type="text" required class="w-full bg-brand-surface border border-brand-border text-white px-4 py-3 text-sm rounded focus:outline-none focus:border-brand-accent transition-all" placeholder="John Doe">
                     </div>
                     <div>
-                        <label class="block font-mono text-xs text-brand-muted mb-2">CORPORATE EMAIL</label>
-                        <input type="email" required class="w-full bg-brand-surface border border-brand-border text-brand-text px-4 py-3 text-sm focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all" placeholder="j.doe@company.com">
+                        <label class="block text-xs font-semibold text-brand-muted mb-2">Email Address</label>
+                        <input type="email" required class="w-full bg-brand-surface border border-brand-border text-white px-4 py-3 text-sm rounded focus:outline-none focus:border-brand-accent transition-all" placeholder="john@company.com">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block font-mono text-xs text-brand-muted mb-2">INQUIRY TYPE</label>
-                    <select class="w-full bg-brand-surface border border-brand-border text-brand-text px-4 py-3 text-sm focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all appearance-none">
+                    <label class="block text-xs font-semibold text-brand-muted mb-2">Type of Case</label>
+                    <select class="w-full bg-brand-surface border border-brand-border text-white px-4 py-3 text-sm rounded focus:outline-none focus:border-brand-accent transition-all appearance-none">
                         <option>Corporate Due Diligence</option>
                         <option>Litigation Support</option>
-                        <option>Threat Intelligence / Brand Protection</option>
-                        <option>Missing Persons / Skip Tracing</option>
-                        <option>Other (Specify in Overview)</option>
+                        <option>Brand Protection</option>
+                        <option>Skip Tracing</option>
+                        <option>Other</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block font-mono text-xs text-brand-muted mb-2">TARGET / CASE OVERVIEW</label>
-                    <textarea required rows="4" class="w-full bg-brand-surface border border-brand-border text-brand-text px-4 py-3 text-sm focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all resize-none" placeholder="Provide a high-level summary. Do not include sensitive PII or operational details here."></textarea>
+                    <label class="block text-xs font-semibold text-brand-muted mb-2">Brief Case Overview</label>
+                    <textarea required rows="4" class="w-full bg-brand-surface border border-brand-border text-white px-4 py-3 text-sm rounded focus:outline-none focus:border-brand-accent transition-all resize-none" placeholder="Please provide a short summary. Do not include sensitive personal data here."></textarea>
                 </div>
 
-                <button type="submit" id="submitBtn" class="w-full bg-brand-accent text-brand-dark font-mono font-bold text-sm tracking-wider py-4 hover:bg-emerald-400 transition-colors flex justify-center items-center gap-2 group">
-                    TRANSMIT BRIEFING
-                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                <button type="submit" id="submitBtn" class="w-full bg-brand-accent text-brand-dark font-bold text-sm tracking-wide py-4 rounded hover:bg-emerald-400 transition-colors flex justify-center items-center gap-2">
+                    Send Secure Request
                 </button>
 
-                <div class="flex items-start gap-3 pt-4 border-t border-brand-border/50">
-                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    <p class="font-mono text-[10px] text-brand-muted leading-relaxed">
-                        NDA READY. For maximum operational security, request our PGP public key or communicate via ProtonMail / Signal after initial contact.
+                <div class="flex items-start gap-3 pt-6 border-t border-brand-border">
+                    <svg class="w-5 h-5 text-brand-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <p class="text-xs text-brand-muted leading-relaxed">
+                        We are ready to sign an NDA. For maximum security, we communicate via ProtonMail or Signal once contact is established.
                     </p>
                 </div>
             </form>
@@ -262,21 +264,21 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-brand-border bg-brand-dark py-8 px-6">
+    <footer class="border-t border-brand-border bg-brand-dark py-8 px-6 text-sm text-brand-muted">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="font-mono text-xs text-brand-muted">&copy; 2026 VENDSLIP OSINT. ALL RIGHTS RESERVED.</p>
+            <p>&copy; 2026 VendSlip Intelligence. All Rights Reserved.</p>
             
-            <div class="flex items-center gap-4 font-mono text-[10px] text-brand-muted/60 text-center md:text-right max-w-md">
+            <div class="text-xs max-w-md text-center md:text-right">
                 <p>
-                    STRICT LEGAL COMPLIANCE: All intelligence gathering is conducted ethically and exclusively using publicly accessible sources (OSINT). No unauthorized system access, hacking, or illegal interception is performed.
+                    All investigations are conducted ethically and legally using publicly accessible sources (OSINT). We do not perform unauthorized system access, hacking, or illegal data interception.
                 </p>
             </div>
             
             <div class="flex gap-4">
-                <a href="#" class="text-brand-muted hover:text-brand-accent transition-colors" title="ProtonMail">
+                <a href="#" class="hover:text-white transition-colors" title="ProtonMail">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.243 4.793l9.757 7.526 9.757-7.526c-.026-.023-.054-.044-.082-.065L12 11.744 2.325 4.728c-.028.021-.056.042-.082.065zM1.5 5.934v12.566c0 .828.672 1.5 1.5 1.5h18c.828 0 1.5-.672 1.5-1.5V5.934l-10.5 8.1-10.5-8.1z"/></svg>
                 </a>
-                <a href="#" class="text-brand-muted hover:text-brand-accent transition-colors" title="Signal">
+                <a href="#" class="hover:text-white transition-colors" title="Signal">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.37C8.55 21.5 10.27 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.54 0-3.02-.43-4.28-1.19l-.31-.18-3.16.85.85-3.16-.18-.31C4.43 15.02 4 13.54 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/></svg>
                 </a>
             </div>
@@ -284,9 +286,9 @@
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-brand-surface border border-brand-accent text-brand-text px-6 py-3 font-mono text-sm shadow-2xl transition-all duration-500 opacity-0 translate-y-10 pointer-events-none z-[100] flex items-center gap-3">
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-brand-surface border border-brand-accent text-white px-6 py-3 text-sm rounded-lg shadow-2xl transition-all duration-500 opacity-0 translate-y-10 pointer-events-none z-[100] flex items-center gap-3">
         <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <span>TRANSMISSION SUCCESSFUL. AWAITING SECURE CHANNEL HANDSHAKE.</span>
+        <span>Request Sent Successfully. We will be in touch.</span>
     </div>
 
     <!-- Link to the JS file -->
